@@ -48,12 +48,7 @@ const App = () => {
           <Route path="/admissionrules" element={<AdmissionRules />} />
           {/*<Route path="/statement" element={<Statement />} />*/}
           <Route path="/preferentialtuition" element={<PreferentialTuition />} />
-          <Route path="/gallery/2025-2026" element={<Gallery year="2025-2026" />} />
-          <Route path="/gallery/2024-2025" element={<Gallery year="2024-2025" />} />
-          <Route path="/gallery/2023-2024" element={<Gallery year="2023-2024" />} />
-          <Route path="/gallery/2022-2023" element={<Gallery year="2022-2023" />} />
-          <Route path="/gallery/2021-2022" element={<Gallery year="2021-2022" />} />
-          <Route path="/gallery/2020-2021" element={<Gallery year="2020-2021" />} />
+          <Route path="/gallery/:year" element={<Gallery />} />
 
         </Routes>
         <Footer />

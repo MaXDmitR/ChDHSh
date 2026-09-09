@@ -1,16 +1,19 @@
 import { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom'; // 1. Додаємо useParams
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
-import { client, urlFor } from '@/sanity'; // Підключаємо Sanity
+import { client, urlFor } from '@/sanity';
 import './Gallery.scss';
 
-const Gallery = ({ year }) => {
+const Gallery = () => {
+  const { year } = useParams(); // 2. Дістаємо рік безпосередньо з URL-рядка
   const [index, setIndex] = useState(-1);
   const [artworks, setArtworks] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Шукаємо роботи саме за переданим роком ($year) і сортуємо від найновіших
+    if (!year) return;
+
     const query = '*[_type == "artwork" && year == $year] | order(_createdAt desc)';
     
     setIsLoading(true);
@@ -19,10 +22,12 @@ const Gallery = ({ year }) => {
         setArtworks(data);
         setIsLoading(false);
       })
-      .catch(console.error);
-  }, [year]); // useEffect спрацює знову, якщо зміниться рік в URL
+      .catch((err) => {
+        console.error(err);
+        setIsLoading(false);
+      });
+  }, [year]);
 
-  // Оскільки Lightbox вимагає масив об'єктів з полем `src`, ми перетворюємо дані:
   const lightboxSlides = artworks.map(art => ({
     src: urlFor(art.image).url(),
     title: art.title,

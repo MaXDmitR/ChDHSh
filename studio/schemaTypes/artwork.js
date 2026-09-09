@@ -10,7 +10,7 @@ export default {
       title: 'Назва роботи',
       type: 'string',
       description: 'Наприклад: "Весняний настрій" або "Натюрморт з яблуками"',
-      validation: (Rule) => Rule.required().error('Назва обов\'язкова! Хоча б "Без назви"'),
+      
     },
     {
       name: 'author',
