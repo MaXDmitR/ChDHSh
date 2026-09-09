@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom'; // 1. Додаємо useParams
+import { useParams } from 'react-router-dom';
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import { client, urlFor } from '@/sanity';
 import './Gallery.scss';
 
 const Gallery = () => {
-  const { year } = useParams(); // 2. Дістаємо рік безпосередньо з URL-рядка
+  const { year } = useParams();
   const [index, setIndex] = useState(-1);
   const [artworks, setArtworks] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -28,8 +28,9 @@ const Gallery = () => {
       });
   }, [year]);
 
+  // ДЛЯ LIGHTBOX: хороша якість, але обмежуємо ширину до 1600px у форматі webp (замість сирого оригіналу на 10 МБ)
   const lightboxSlides = artworks.map(art => ({
-    src: urlFor(art.image).url(),
+    src: urlFor(art.image).width(1600).format('webp').quality(85).url(),
     title: art.title,
     author: art.author
   }));
@@ -51,7 +52,18 @@ const Gallery = () => {
             <div className="galleryGrid">
               {artworks.map((art, i) => (
                 <div key={art._id} className="galleryItem" onClick={() => setIndex(i)}>
-                  <img src={urlFor(art.image).url()} alt={art.title} loading="lazy" />
+                  {/* ДЛЯ СІТКИ: 
+                      1. .width(600) + .height(450) + .fit('crop') — обрізає та оптимізує на сервері Sanity
+                      2. .format('webp') — зменшує розмір на 70%
+                      3. .quality(75) — ідеальний компроміс швидкості та якості
+                      4. loading="lazy" + decoding="async" — не вантажить фото, поки користувач до них не доскролив
+                  */}
+                  <img 
+                    src={urlFor(art.image).width(600).height(450).fit('crop').format('webp').quality(75).url()} 
+                    alt={art.title} 
+                    loading="lazy" 
+                    decoding="async"
+                  />
                   <div className="galleryOverlay">
                     <h4>{art.title}</h4>
                     <span>{art.author}</span>
@@ -67,7 +79,12 @@ const Gallery = () => {
         </div>
       </section>
 
-      <Lightbox open={index >= 0} index={index} close={() => setIndex(-1)} slides={lightboxSlides} />
+      <Lightbox 
+        open={index >= 0} 
+        index={index} 
+        close={() => setIndex(-1)} 
+        slides={lightboxSlides} 
+      />
     </div>
   );
 };
