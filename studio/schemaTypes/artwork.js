@@ -1,8 +1,6 @@
-// studio/schemaTypes/artwork.js
-
 export default {
   name: 'artwork',
-  title: '🖼 Галерея (Роботи учнів)', // Емодзі робить адмінку привітнішою
+  title: '🖼 Галерея (Роботи учнів)',
   type: 'document',
   fields: [
     {
@@ -10,7 +8,6 @@ export default {
       title: 'Назва роботи',
       type: 'string',
       description: 'Наприклад: "Весняний настрій" або "Натюрморт з яблуками"',
-      
     },
     {
       name: 'author',
@@ -20,30 +17,26 @@ export default {
     },
     {
       name: 'year',
-      title: 'Навчальний рік',
+      title: 'Назва альбому / Навчальний рік', // Змінено назву
       type: 'string',
-      description: 'Пишіть строго у форматі РРРР-РРРР (наприклад: 2025-2026 або 2028-2029)',
-      validation: (Rule) => Rule.required().regex(/^\d{4}-\d{4}$/, {
-        name: 'academic year format',
-        invert: false
-      }).error('Неправильний формат! Використовуйте РРРР-РРРР (наприклад, 2026-2027)'),
+      description: 'Вкажіть рік (2025-2026) АБО власну назву виставки (наприклад: "Весняна виставка 2026")',
+      validation: (Rule) => Rule.required().error('Вкажіть назву виставки або рік!'), // Знято regex
     },
     {
       name: 'image',
       title: 'Фотографія роботи',
       type: 'image',
       options: {
-        hotspot: true, // Дозволяє обрізати картинку
+        hotspot: true,
       },
       validation: (Rule) => Rule.required().error('Завантажте фото роботи!'),
     },
   ],
-  // Робимо так, щоб у загальному списку адмінки показувалась мініатюра, назва і рік
   preview: {
     select: {
       title: 'title',
-      subtitle: 'year', // Під назвою буде писати рік
-      media: 'image',   // А зліва буде прев'юшка малюнка
+      subtitle: 'year',
+      media: 'image',
     },
   },
 }

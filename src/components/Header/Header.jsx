@@ -112,8 +112,9 @@ export const Header = () => {
                 if (item.title === 'ВІРТУАЛЬНА ДИТЯЧА ГАЛЕРЕЯ' && latestYears.length > 0) {
                   activeSubmenu = [
                     ...latestYears.map(year => ({
-                      title: `${year} навчальний рік`,
-                      url: `/gallery/${year}`
+                      // Якщо це формат "РРРР-РРРР", додаємо "навчальний рік", інакше виводимо як є
+                      title: /^\d{4}-\d{4}$/.test(year) ? `${year} навчальний рік` : year,
+                      url: `/gallery/${year}` // React Router сам закодує кирилицю та пробіли в URL
                     })),
                     { title: 'Архів робіт', url: '/works-archive' }
                   ];

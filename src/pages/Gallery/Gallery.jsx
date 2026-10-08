@@ -40,7 +40,12 @@ const Gallery = () => {
       <section className="pageHeader">
         <div className="container">
           <h1 className="pageTitle">Віртуальна галерея</h1>
-          <p className="pageSubtitle">Виставка найкращих учнівських робіт за {year} навчальний рік</p>
+          <p className="pageSubtitle">
+            {/^\d{4}-\d{4}$/.test(year) 
+              ? `Виставка найкращих учнівських робіт за ${year} навчальний рік` 
+              : `Галерея робіт: ${year}`
+            }
+          </p>
         </div>
       </section>
 

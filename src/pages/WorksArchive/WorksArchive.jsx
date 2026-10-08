@@ -78,7 +78,8 @@ const WorksArchive = () => {
                   <div className="coverOverlay"></div>
                 </div>
                 <div className="archiveCardBody">
-                  <h3>{item.year} навчальний рік</h3>
+                  {/* Розумний заголовок папки */}
+                  <h3>{/^\d{4}-\d{4}$/.test(item.year) ? `${item.year} навчальний рік` : item.year}</h3>
                   <div className="cardMeta">
                     <span className="worksCount">{item.count} {getPluralWord(item.count)}</span>
                     <FaArrowRight className="arrowIcon" />
