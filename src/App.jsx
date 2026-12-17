@@ -27,6 +27,7 @@ import Footer from '@/components/Footer/Footer'
 import TeacherProfile from '@/pages/Teachers/TeacherProfile'
 
 import EducationLevels from '@/pages/EducationLevels/EducationLevels'
+import NotFound from '@/pages/NotFound/NotFound'
 
 
 
@@ -49,6 +50,7 @@ const App = () => {
           {/*<Route path="/statement" element={<Statement />} />*/}
           <Route path="/preferentialtuition" element={<PreferentialTuition />} />
           <Route path="/gallery/:year" element={<Gallery />} />
+          <Route path="*" element={<NotFound />} />
 
         </Routes>
         <Footer />

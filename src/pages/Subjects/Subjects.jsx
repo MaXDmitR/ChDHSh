@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 // Імпортуємо ВСІ іконки з fa, щоб мати змогу діставати їх за назвою
 import * as FaIcons from 'react-icons/fa';
 import { client } from '@/sanity'; 
+import SeoHead from '@/components/SeoHead/SeoHead';
 import './Subjects.scss';
 
 const Subjects = () => {
@@ -25,6 +26,11 @@ const Subjects = () => {
 
   return (
     <div className="subjectsPage">
+      <SeoHead
+        title="Навчальні предмети"
+        description="Навчальні предмети та типові освітні програми Черкаської дитячої художньої школи ім. Данила Нарбута: рисунок, живопис, композиція, скульптура та історія мистецтв."
+        path="/subjects"
+      />
       <section className="pageHeader">
         <div className="container">
           <h1 className="pageTitle">Навчальні предмети</h1>

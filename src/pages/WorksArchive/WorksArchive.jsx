@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaFolderOpen, FaArrowRight } from 'react-icons/fa';
 import { client, urlFor } from '@/sanity';
+import SeoHead from '@/components/SeoHead/SeoHead';
 import './WorksArchive.scss';
 
 // Наша улюблена граматика
@@ -49,12 +50,13 @@ const WorksArchive = () => {
       .catch(console.error);
   }, []);
 
-  if (isLoading) {
-    return <div style={{ textAlign: 'center', padding: '100px' }}>Формуємо архів...</div>;
-  }
-
   return (
     <div className="archivePage">
+      <SeoHead
+        title="Архів робіт"
+        description="Архів виставок та віртуальна галерея найкращих учнівських робіт Черкаської дитячої художньої школи ім. Данила Нарбута за різні роки."
+        path="/works-archive"
+      />
       <section className="pageHeader">
         <div className="container">
           <h1 className="pageTitle">Архів робіт</h1>
@@ -70,24 +72,28 @@ const WorksArchive = () => {
             <p>Оберіть навчальний рік, щоб переглянути віртуальну виставку робіт.</p>
           </div>
 
-          <div className="archiveGrid">
-            {archiveYears.map((item, index) => (
-              <Link to={`/gallery/${item.year}`} key={index} className="archiveCard">
-                <div className="archiveCardCover">
-                  <img src={item.cover} alt={`Архів ${item.year}`} loading="lazy" />
-                  <div className="coverOverlay"></div>
-                </div>
-                <div className="archiveCardBody">
-                  {/* Розумний заголовок папки */}
-                  <h3>{/^\d{4}-\d{4}$/.test(item.year) ? `${item.year} навчальний рік` : item.year}</h3>
-                  <div className="cardMeta">
-                    <span className="worksCount">{item.count} {getPluralWord(item.count)}</span>
-                    <FaArrowRight className="arrowIcon" />
+          {isLoading ? (
+            <div style={{ textAlign: 'center', padding: '60px 0' }}>Формуємо архів...</div>
+          ) : (
+            <div className="archiveGrid">
+              {archiveYears.map((item, index) => (
+                <Link to={`/gallery/${item.year}`} key={index} className="archiveCard">
+                  <div className="archiveCardCover">
+                    <img src={item.cover} alt={`Архів ${item.year}`} loading="lazy" />
+                    <div className="coverOverlay"></div>
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+                  <div className="archiveCardBody">
+                    {/* Розумний заголовок папки */}
+                    <h3>{/^\d{4}-\d{4}$/.test(item.year) ? `${item.year} навчальний рік` : item.year}</h3>
+                    <div className="cardMeta">
+                      <span className="worksCount">{item.count} {getPluralWord(item.count)}</span>
+                      <FaArrowRight className="arrowIcon" />
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>

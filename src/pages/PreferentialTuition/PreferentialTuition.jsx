@@ -1,4 +1,5 @@
 import { FaUserShield, FaHandsHelping, FaFileContract, FaInfoCircle, FaCheck } from 'react-icons/fa';
+import SeoHead from '@/components/SeoHead/SeoHead';
 import './PreferentialTuition.scss';
 
 const PreferentialTuition = () => {
@@ -37,6 +38,11 @@ const PreferentialTuition = () => {
 
   return (
     <div className="tuitionPage">
+      <SeoHead
+        title="Пільги з оплати за навчання"
+        description="Категорії дітей, які мають право на безоплатне навчання в Черкаській дитячій художній школі ім. Данила Нарбута, та перелік документів для оформлення пільги."
+        path="/preferentialtuition"
+      />
       <section className="pageHeader">
         <div className="container">
           <h1 className="pageTitle">Пільги з оплати за навчання</h1>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { client, urlFor } from '@/sanity'; 
+import SeoHead from '@/components/SeoHead/SeoHead';
 import './AboutSchool.scss';
 
 const AboutSchool = () => {
@@ -17,14 +18,6 @@ const AboutSchool = () => {
         setIsLoading(false);
       });
   }, []);
-
-  if (isLoading) {
-    return <div style={{ textAlign: 'center', padding: '100px 0' }}>Завантаження інформації...</div>;
-  }
-
-  if (!aboutData) {
-    return <div style={{ textAlign: 'center', padding: '100px 0' }}>Інформація оновлюється</div>;
-  }
 
   // МАНІПУЛЯЦІЯ З ТЕКСТОМ: Парсимо абзаци та марковані списки
   const renderFormattedText = (rawText) => {
@@ -64,6 +57,11 @@ const AboutSchool = () => {
 
   return (
     <div className="aboutPage">
+      <SeoHead
+        title="Про школу"
+        description="Історія, традиції та досягнення Черкаської дитячої художньої школи ім. Данила Нарбута у Черкасах."
+        path="/about"
+      />
       <section className="pageHeader">
         <div className="container">
           <h1 className="pageTitle">Про школу</h1>
@@ -72,43 +70,49 @@ const AboutSchool = () => {
       </section>
 
       <section className="aboutContent">
-        <div className="container aboutGrid">
-          <div className="aboutText">
-            <h2>{aboutData.heading}</h2>
-            
-            {/* Рендеримо наш розумно відформатований текст */}
-            {renderFormattedText(aboutData.text)}
+        {isLoading ? (
+          <div style={{ textAlign: 'center', padding: '60px 0' }}>Завантаження інформації...</div>
+        ) : !aboutData ? (
+          <div style={{ textAlign: 'center', padding: '60px 0' }}>Інформація оновлюється</div>
+        ) : (
+          <div className="container aboutGrid">
+            <div className="aboutText">
+              <h2>{aboutData.heading}</h2>
+              
+              {/* Рендеримо наш розумно відформатований текст */}
+              {renderFormattedText(aboutData.text)}
 
-            <div className="aboutStats">
-              <div className="statItem">
-                <span className="statNumber">{aboutData.yearsHistory}</span>
-                <span className="statLabel">Років історії</span>
-              </div>
-              <div className="statItem">
-                <span className="statNumber">{aboutData.graduatesCount}</span>
-                <span className="statLabel">Випускників</span>
-              </div>
-              <div className="statItem">
-                <span className="statNumber">{aboutData.teachersCount}</span>
-                <span className="statLabel">Професійних викладачів</span>
-              </div>
-              <div className="statItem">
-                <span className="statNumber">{aboutData.studentsCount}</span>
-                <span className="statLabel">Учнів сьогодні</span>
+              <div className="aboutStats">
+                <div className="statItem">
+                  <span className="statNumber">{aboutData.yearsHistory}</span>
+                  <span className="statLabel">Років історії</span>
+                </div>
+                <div className="statItem">
+                  <span className="statNumber">{aboutData.graduatesCount}</span>
+                  <span className="statLabel">Випускників</span>
+                </div>
+                <div className="statItem">
+                  <span className="statNumber">{aboutData.teachersCount}</span>
+                  <span className="statLabel">Професійних викладачів</span>
+                </div>
+                <div className="statItem">
+                  <span className="statNumber">{aboutData.studentsCount}</span>
+                  <span className="statLabel">Учнів сьогодні</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="aboutImageWrapper">
-            {aboutData.mainImage && (
-              <img 
-                src={urlFor(aboutData.mainImage).url()} 
-                alt="Художній процес у школі" 
-                className="aboutImg" 
-              />
-            )}
+            <div className="aboutImageWrapper">
+              {aboutData.mainImage && (
+                <img 
+                  src={urlFor(aboutData.mainImage).url()} 
+                  alt="Художній процес у школі" 
+                  className="aboutImg" 
+                />
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </section>
     </div>
   );

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { client, urlFor } from '@/sanity'; // Підключаємо нашого клієнта
+import SeoHead from '@/components/SeoHead/SeoHead';
 import './Teachers.scss';
 
 const Teachers = () => {
@@ -21,6 +22,11 @@ const Teachers = () => {
 
   return (
     <div className="teachersPage">
+      <SeoHead
+        title="Наші викладачі"
+        description="Педагогічний колектив Черкаської дитячої художньої школи ім. Данила Нарбута — досвідчені художники та викладачі образотворчого мистецтва."
+        path="/teachers"
+      />
       <section className="pageHeader">
         <div className="container">
           <h1 className="pageTitle">Наші викладачі</h1>

@@ -1,5 +1,6 @@
 import { FaFileAlt, FaMapMarkerAlt, FaCalendarAlt, FaUserCheck } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import SeoHead from '@/components/SeoHead/SeoHead';
 import './AdmissionRules.scss';
 
 const AdmissionRules = () => {
@@ -13,6 +14,11 @@ const AdmissionRules = () => {
 
   return (
     <div className="admissionPage">
+      <SeoHead
+        title="Правила прийому"
+        description="Умови та терміни вступу до Черкаської дитячої художньої школи ім. Данила Нарбута, перелік необхідних документів та адреса подачі у м. Черкаси."
+        path="/admissionrules"
+      />
       <section className="pageHeader">
         <div className="container">
           <h1 className="pageTitle">Правила прийому</h1>

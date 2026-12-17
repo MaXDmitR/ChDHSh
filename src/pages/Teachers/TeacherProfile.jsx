@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaGraduationCap, FaTrophy } from 'react-icons/fa';
 import { client, urlFor } from '@/sanity'; // Підключаємо Sanity
+import SeoHead from '@/components/SeoHead/SeoHead';
 import './TeacherProfile.scss';
 
 const TeacherProfile = () => {
@@ -28,10 +29,17 @@ const TeacherProfile = () => {
       });
   }, [id]);
 
+  const teacherPath = `/teachers/${encodeURIComponent(id || '')}`;
+
   // Показуємо лоадер, поки дані летять із сервера
   if (isLoading) {
     return (
       <div className="container" style={{ padding: '100px 0', textAlign: 'center' }}>
+        <SeoHead
+          title="Профіль викладача"
+          description="Інформація про викладача Черкаської дитячої художньої школи ім. Данила Нарбута."
+          path={teacherPath}
+        />
         <h2>Завантаження даних...</h2>
       </div>
     );
@@ -41,6 +49,12 @@ const TeacherProfile = () => {
   if (!teacher) {
     return (
       <div className="container" style={{ padding: '100px 0', textAlign: 'center' }}>
+        <SeoHead
+          title="Викладача не знайдено"
+          description="Сторінку викладача не знайдено."
+          path={teacherPath}
+          noindex
+        />
         <h2>Викладача не знайдено</h2>
         <button className="btn btnPrimary" onClick={() => navigate('/teachers')}>Повернутися до списку</button>
       </div>
@@ -49,6 +63,16 @@ const TeacherProfile = () => {
 
   return (
     <div className="teacherProfilePage">
+      <SeoHead
+        title={teacher.name}
+        description={
+          teacher.shortDesc ||
+          (teacher.role
+            ? `${teacher.name} — ${teacher.role}, Черкаська дитяча художня школа ім. Данила Нарбута.`
+            : `${teacher.name} — викладач Черкаської дитячої художньої школи ім. Данила Нарбута.`)
+        }
+        path={teacherPath}
+      />
       <div className="container profileContainer">
         
         <button className="backBtn" onClick={() => navigate('/teachers')}>

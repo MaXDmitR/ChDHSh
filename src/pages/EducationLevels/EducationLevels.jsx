@@ -1,4 +1,5 @@
 import { FaChild, FaPaintBrush, FaUserGraduate, FaClock, FaUser } from 'react-icons/fa';
+import SeoHead from '@/components/SeoHead/SeoHead';
 import './EducationLevels.scss';
 
 const EducationLevels = () => {
@@ -31,6 +32,11 @@ const EducationLevels = () => {
 
   return (
     <div className="levelsPage">
+      <SeoHead
+        title="Рівні навчання"
+        description="Елементарний, базовий та поглиблений підрівні початкової мистецької освіти в Черкаській дитячій художній школі ім. Данила Нарбута."
+        path="/educationlevels"
+      />
       <section className="pageHeader">
         <div className="container">
           <h1 className="pageTitle">Рівні навчання</h1>

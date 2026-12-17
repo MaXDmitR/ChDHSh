@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import { client, urlFor } from '@/sanity';
+import SeoHead from '@/components/SeoHead/SeoHead';
 import './Gallery.scss';
 
 const Gallery = () => {
@@ -37,6 +38,15 @@ const Gallery = () => {
 
   return (
     <div className="galleryPage">
+      <SeoHead
+        title={year ? `Віртуальна галерея — ${year}` : 'Віртуальна галерея'}
+        description={
+          year
+            ? `Віртуальна виставка учнівських робіт «${year}» Черкаської дитячої художньої школи ім. Данила Нарбута.`
+            : 'Віртуальна галерея учнівських робіт Черкаської дитячої художньої школи ім. Данила Нарбута.'
+        }
+        path={`/gallery/${encodeURIComponent(year || '')}`}
+      />
       <section className="pageHeader">
         <div className="container">
           <h1 className="pageTitle">Віртуальна галерея</h1>
